@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অক্ষর | একটি ব্যক্তিগত ওয়েবজিন</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Token System ── */
+    :root {
+      --ink:      #1a1a18;
+      --paper:    #f7f4ee;
+      --muted:    #8a8070;
+      --accent:   #b5451b;       /* burnt sienna — terracotta of handmade paper */
+      --accent2:  #2c5f4a;       /* forest green — ink on dried leaves */
+      --rule:     #d4cfc5;
+      --card-bg:  #ffffff;
+      --serif:    'Noto Serif Bengali', 'Hind Siliguri', serif;
+      --display:  'Playfair Display', 'Noto Serif Bengali', serif;
+      --sans:     'Hind Siliguri', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Utility ── */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .rule { border: none; border-top: 1px solid var(--rule); }
+
+
+    /* ══════════════════════════════
+       HEADER
+    ══════════════════════════════ */
+    header {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0 24px;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0 16px;
+    }
+
+    .logo-block { display: flex; align-items: center; gap: 14px; }
+
+    /* Signature element: a hand-drawn circular stamp feel */
+    .logo-stamp {
+      width: 52px; height: 52px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--accent);
+      flex-shrink: 0;
+      letter-spacing: -1px;
+      position: relative;
+    }
+    .logo-stamp::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border: 1px dashed rgba(181,69,27,0.4);
+    }
+
+    .logo-text h1 {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--paper);
+    }
+    .logo-text p {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-family: var(--sans);
+      margin-top: 2px;
+    }
+
+    /* ── Nav ── */
+    nav { display: flex; align-items: center; gap: 32px; }
+
+    nav a {
+      font-family: var(--sans);
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      color: rgba(247,244,238,0.7);
+      text-transform: uppercase;
+      transition: color 0.2s;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+    }
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--paper); margin: 5px 0;
+      transition: all 0.3s;
+    }
+
+    /* ── Dateline bar ── */
+    .dateline {
+      background: var(--accent);
+      text-align: center;
+      padding: 6px 24px;
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: rgba(247,244,238,0.9);
+      text-transform: uppercase;
+    }
+
+
+    /* ══════════════════════════════
+       HERO / FEATURED
+    ══════════════════════════════ */
+    .hero {
+      padding: 56px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Eyebrow label */
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .hero-excerpt {
+      font-size: 16px;
+      color: #4a4540;
+      line-height: 1.9;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent2);
+      border-bottom: 1px solid var(--accent2);
+      padding-bottom: 2px;
+      transition: gap 0.2s;
+    }
+    .read-link:hover { gap: 14px; }
+    .read-link::after { content: '→'; }
+
+    /* Hero image */
+    .hero-image-wrap {
+      position: relative;
+    }
+    .hero-image-wrap img,
+    .hero-image-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+    }
+    .hero-image-placeholder {
+      background: linear-gradient(145deg, #d4cfc5 0%, #b8b0a0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--muted);
+    }
+    .hero-image-placeholder .ph-icon {
+      font-size: 48px;
+      opacity: 0.4;
+    }
+    .hero-image-placeholder span {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    /* Offset frame — the signature visual element */
+    .hero-image-wrap::before {
+      content: '';
+      position: absolute;
+      top: 12px; left: 12px;
+      right: -12px; bottom: -12px;
+      border: 1.5px solid var(--accent);
+      z-index: -1;
+    }
+
+    .author-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .author-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--rule);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      color: var(--muted);
+    }
+    .author-info small {
+      display: block;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+    .author-info strong {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+
+    /* ══════════════════════════════
+       SECTION DIVIDER
+    ══════════════════════════════ */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .section-head h2 {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .section-head hr {
+      flex: 1;
+      border: none;
+      border-top: 1px solid var(--rule);
+    }
+
+
+    /* ══════════════════════════════
+       ARTICLE CARDS GRID
+    ══════════════════════════════ */
+    .articles { padding: 40px 0 56px; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-top: 3px solid var(--rule);
+      padding: 24px 22px 28px;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-top-color: var(--accent); }
+
+    .card-img-wrap {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #e8e3db 0%, #cdc8bd 100%);
+      margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      font-size: 28px;
+      overflow: hidden;
+    }
+
+    .card-cat {
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #6a6258;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .card-meta {
+      font-family: var(--sans);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      display: flex;
+      gap: 14px;
+    }
+
+
+    /* ══════════════════════════════
+       QUOTE BAND
+    ══════════════════════════════ */
+    .quote-band {
+      background: var(--ink);
+      padding: 56px 24px;
+      text-align: center;
+    }
+
+    .quote-band blockquote {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .quote-band p {
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 400;
+      color: var(--paper);
+      line-height: 1.65;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .quote-band cite {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .quote-ornament {
+      font-size: 60px;
+      color: var(--accent);
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: 16px;
+      font-family: Georgia, serif;
+    }
+
+
+    /* ══════════════════════════════
+       SIDEBAR LAYOUT (recent + about)
+    ══════════════════════════════ */
+    .two-col {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 56px;
+      padding: 56px 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Recent list */
+    .recent-list { list-style: none; }
+
+    .recent-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 18px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .recent-num {
+      font-family: var(--display);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--rule);
+      line-height: 1;
+      padding-top: 4px;
+    }
+
+    .recent-info .cat {
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .recent-info h4 {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+
+    .recent-info small {
+      font-family: var(--sans);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* About sidebar */
+    .about-sidebar h2 {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .about-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d4cfc5, #b8b0a0);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .about-sidebar p {
+      font-size: 14px;
+      color: #5a5248;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .social-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .social-pill {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      padding: 5px 12px;
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+    .social-pill:hover {
+      border-color: var(--accent2);
+      color: var(--accent2);
+    }
+
+    /* Tags */
+    .tags-cloud {
+      margin-top: 32px;
+    }
+    .tags-cloud h2 {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--ink);
+      background: var(--rule);
+      padding: 4px 12px;
+      border-radius: 3px;
+      transition: background 0.2s;
+    }
+    .tag:hover { background: var(--accent); color: white; }
+
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      background: var(--ink);
+      color: rgba(247,244,238,0.6);
+      padding: 48px 24px 28px;
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 28px;
+    }
+
+    .footer-brand .logo-stamp-sm {
+      width: 40px; height: 40px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .footer-brand h3 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--paper);
+      margin-bottom: 8px;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .footer-col h4 {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--paper);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a {
+      font-size: 13px;
+      color: rgba(247,244,238,0.55);
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-bottom .heart { color: var(--accent); }
+
+    .footer-nav { display: flex; gap: 20px; }
+    .footer-nav a {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: rgba(247,244,238,0.4);
+      transition: color 0.2s;
+    }
+    .footer-nav a:hover { color: var(--paper); }
+
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-image-wrap { max-width: 400px; }
+      .cards-grid { grid-template-columns: 1fr 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { flex-wrap: wrap; gap: 16px; }
+      nav { display: none; }
+      nav.open { display: flex; flex-direction: column; width: 100%; gap: 14px; padding: 12px 0 16px; }
+      .hamburger { display: block; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ DATELINE ═══ -->
+  <div class="dateline">ব্যক্তিগত লেখালেখির আঙিনায় স্বাগতম · জুন ২০২৬</div>
+
+  <!-- ═══ HEADER ═══ -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-block">
+        <div class="logo-stamp">অ</div>
+        <div class="logo-text">
+          <h1>অক্ষর</h1>
+          <p>একটি ব্যক্তিগত ওয়েবজিন</p>
+        </div>
+      </div>
+
+      <button class="hamburger" onclick="toggleNav()" aria-label="মেনু">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav">
+        <a href="#" class="active">প্রচ্ছদ</a>
+        <a href="#">ইতিহাস</a>
+        <a href="#">সাহিত্য</a>
+        <a href="#">ভ্রমণ</a>
+        <a href="#">পরিচয়</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Left: text -->
+        <div class="hero-text reveal">
+          <p class="eyebrow">প্রধান রচনা</p>
+          <h2 class="hero-title">যে নদীর কথা ভুলে গেছে শহর, তার তীরে একটি সন্ধ্যা</h2>
+          <p class="hero-excerpt">
+            শহরের কোলাহল ছাড়িয়ে দূরে, যেখানে বাস করে পুরোনো স্মৃতি আর ভুলে যাওয়া গল্প — সেই নদীর কাছে গিয়েছিলাম একা। জল আর মাটির সংলাপে যা শুনলাম, তা লিখে রাখা ছাড়া উপায় ছিল না।
+          </p>
+          <a href="#" class="read-link">পুরো লেখা পড়ুন</a>
+
+          <div class="author-line" style="margin-top:36px;">
+            <div class="author-avatar">✍</div>
+            <div class="author-info">
+              <strong>লেখকের নাম</strong>
+              <small>১৫ জুন, ২০২৬ · ৭ মিনিটের পাঠ</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: image -->
+        <div class="hero-image-wrap reveal" style="transition-delay:0.15s;">
+          <div class="hero-image-placeholder">
+            <span class="ph-icon">🖼</span>
+            <span>প্রচ্ছদ ছবি</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ ARTICLE CARDS ═══ -->
+  <section class="articles">
+    <div class="container">
+      <div class="section-head">
+        <h2>সাম্প্রতিক লেখা</h2>
+        <hr />
+      </div>
+
+      <div class="cards-grid">
+
+        <article class="card reveal">
+          <div class="card-img-wrap">🌿</div>
+          <p class="card-cat">সাহিত্য</p>
+          <h3>রবীন্দ্রনাথের ছোটগল্পে নারীর নিঃশব্দ প্রতিরোধ</h3>
+          <p>গল্পের ভেতর দিয়ে যে কণ্ঠস্বর উঠে আসে, সে কণ্ঠ সরব না হয়েও জানান দেয় অনেক কিছু।</p>
+          <div class="card-meta">
+            <span>সাহিত্য সমালোচনা</span>
+            <span>·</span>
+            <span>১০ জুন</span>
+          </div>
+        </article>
+
+        <article class="card reveal" style="transition-delay:0.1s;">
+          <div class="card-img-wrap">🏛</div>
+          <p class="card-cat">ইতিহাস</p>
+          <h3>ঢাকার পুরান এলাকার হারানো হাভেলিগুলো কোথায় গেল?</h3>
+          <p>পুরান ঢাকার অলিতে গলিতে এখনো টিকে আছে কিছু স্মৃতি — ইটের গায়ে লেখা অতীত।</p>
+          <div class="card-meta">
+            <span>নগর ইতিহাস</span>
+            <span>·</span>
+            <span>৫ জুন</span>
+          </div>
+        </article>
+
+        <article class="card reveal" style="transition-delay:0.2s;">
+          <div class="card-img-wrap">🗺</div>
+          <p class="card-cat">ভ্রমণ</p>
+          <h3>সুন্দরবনে তিন দিন: মানুষ যেখানে অতিথি</h3>
+          <p>বনের ভেতর দিয়ে নৌকায় যাওয়ার সময় মনে হলো, এখানে আমরাই আগন্তুক।</p>
+          <div class="card-meta">
+            <span>ভ্রমণকাহিনী</span>
+            <span>·</span>
+            <span>১ জুন</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ QUOTE BAND ═══ -->
+  <div class="quote-band">
+    <blockquote>
+      <div class="quote-ornament">"</div>
+      <p>লেখা মানে নিজেকে খোঁজা — কখনো শব্দের ভেতর, কখনো নীরবতার ফাঁকে।</p>
+      <cite>— অক্ষর ওয়েবজিনের ভাবনা</cite>
+    </blockquote>
+  </div>
+
+
+  <!-- ═══ TWO-COLUMN: RECENT + ABOUT ═══ -->
+  <div class="container">
+    <div class="two-col">
+
+      <!-- Recent articles list -->
+      <div class="reveal">
+        <div class="section-head">
+          <h2>আরও লেখা</h2>
+          <hr />
+        </div>
+
+        <ul class="recent-list">
+          <li class="recent-item">
+            <span class="recent-num">০১</span>
+            <div class="recent-info">
+              <p class="cat">স্মৃতিকথা</p>
+              <h4>দাদার সাথে শেষ বর্ষা</h4>
+              <small>২৮ মে, ২০২৬ · ৫ মিনিট</small>
+            </div>
+          </li>
+          <li class="recent-item">
+            <span class="recent-num">০২</span>
+            <div class="recent-info">
+              <p class="cat">প্রবন্ধ</p>
+              <h4>বাংলা ভাষার ডিজিটাল ভবিষ্যৎ</h4>
+              <small>২০ মে, ২০২৬ · ৮ মিনিট</small>
+            </div>
+          </li>
+          <li class="recent-item">
+            <span class="recent-num">০৩</span>
+            <div class="recent-info">
+              <p class="cat">সাহিত্য</p>
+              <h4>কবিতায় নীরবতার ব্যাকরণ</h4>
+              <small>১২ মে, ২০২৬ · ৪ মিনিট</small>
+            </div>
+          </li>
+          <li class="recent-item">
+            <span class="recent-num">০৪</span>
+            <div class="recent-info">
+              <p class="cat">ইতিহাস</p>
+              <h4>ভাষা আন্দোলনের অজানা সাক্ষীরা</h4>
+              <small>৮ মে, ২০২৬ · ৬ মিনিট</small>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- About sidebar -->
+      <aside class="reveal" style="transition-delay:0.1s;">
+        <div class="about-avatar">🧑‍💻</div>
+        <h2>লেখক সম্পর্কে</h2>
+        <p>
+          এই জায়গাটা আমার একান্ত নিজের — যেখানে বাংলায় লিখি, ভাবি, এবং খুঁজে ফিরি নিজেকে। সাহিত্য, ইতিহাস, ভ্রমণ আর স্মৃতির মিশেলে তৈরি এই ওয়েবজিন।
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-pill">ফেসবুক</a>
+          <a href="#" class="social-pill">টুইটার</a>
+          <a href="#" class="social-pill">ইমেইল</a>
+        </div>
+
+        <div class="tags-cloud">
+          <h2>বিষয়ভিত্তিক</h2>
+          <div class="tags">
+            <a href="#" class="tag">সাহিত্য</a>
+            <a href="#" class="tag">ইতিহাস</a>
+            <a href="#" class="tag">ভ্রমণ</a>
+            <a href="#" class="tag">কবিতা</a>
+            <a href="#" class="tag">স্মৃতি</a>
+            <a href="#" class="tag">প্রবন্ধ</a>
+            <a href="#" class="tag">সংস্কৃতি</a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+
+        <div class="footer-brand">
+          <div class="logo-stamp-sm">অ</div>
+          <h3>অক্ষর</h3>
+          <p>বাংলায় লেখা, বাংলায় ভাবা — একটি ব্যক্তিগত সাহিত্য ও সংস্কৃতির আঙিনা।</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>বিভাগ</h4>
+          <ul>
+            <li><a href="#">সাহিত্য</a></li>
+            <li><a href="#">ইতিহাস</a></li>
+            <li><a href="#">ভ্রমণ</a></li>
+            <li><a href="#">স্মৃতিকথা</a></li>
+            <li><a href="#">প্রবন্ধ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>আরও</h4>
+          <ul>
+            <li><a href="#">লেখকের পরিচয়</a></li>
+            <li><a href="#">যোগাযোগ</a></li>
+            <li><a href="#">সব লেখা</a></li>
+            <li><a href="#">নিউজলেটার</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© ২০২৬ অক্ষর · তৈরি হয়েছে <span class="heart">♥</span> দিয়ে</p>
+        <nav class="footer-nav">
+          <a href="#">গোপনীয়তা</a>
+          <a href="#">শর্তাবলি</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Mobile nav toggle
+    function toggleNav() {
+      document.getElementById('main-nav').classList.toggle('open');
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
